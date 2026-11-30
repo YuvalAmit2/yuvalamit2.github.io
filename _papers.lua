@@ -7,10 +7,13 @@
 --   Journal or "Preprint", plus the arXiv ID (gray, links in blue)
 --   Blurb from the `abstract` field (italic)
 --
--- Fields used: title, author, year, journal, doi, url, eprint, abstract.
+-- Fields used: title, author, year, journal, pubstate, doi, url, eprint, abstract.
 -- Papers are sorted newest year first; same-year papers keep their order in the file.
 
 local MY_FAMILY_NAME = "Amit"
+-- For papers under review (pubstate = {submitted}): print just "Submitted" (false),
+-- or "Submitted to <journal>" (true).
+local SHOW_SUBMITTED_JOURNAL = false
 
 local function str(x)
   if x == nil then return nil end
@@ -45,7 +48,13 @@ end
 local function venue_line(ref)
   local parts = pandoc.Inlines{}
   local journal = str(ref["container-title"])
-  if journal then
+  local status = str(ref.status)
+  if status == "submitted" then
+    parts:insert(pandoc.Str((SHOW_SUBMITTED_JOURNAL and journal)
+      and ("Submitted to " .. journal) or "Submitted"))
+  elseif status == "forthcoming" and journal then
+    parts:insert(pandoc.Str("To appear in " .. journal))
+  elseif journal then
     local doi = str(ref.doi)
     if doi then
       parts:insert(pandoc.Link(journal, "https://doi.org/" .. doi))

@@ -97,29 +97,43 @@
   \vspace{2pt}
 }
 
+% \award{Award}{Organization}{Date}{Description}
+%   Like \twopart, with an optional description indented below (leave it {} for none).
+\newcommand{\award}[4]{%
+  \item \cvline{#1, #2}{#3}%
+  \if\relax\detokenize{#4}\relax\else\cvdesc{\fontsize{8.5pt}{10.5pt}\selectfont\color{cvgray}#4\par}\fi%
+}
+
 % \twopart{Role or award}{Organization}{Date}
 \newcommand{\twopart}[3]{%
   \item \cvline{#1, #2}{#3}%
 }
 
 % ---------------------------------------------------------------
-% Papers, read from a .bib file (\addbibresource{...} in cv.tex)
+% Papers, read from the website's ../papers.bib (\addbibresource in the CV)
 %
-%   Preprint:  Title [arXiv, year]
-%   Published: Title [arXiv] [Journal, year]
-%              With coauthors (smaller, gray)
+%   Title ................................ arXiv · 2026
+%     With coauthors                       (small, gray)
+%     Submitted / To appear in Journal / Journal (linked via doi)
 %
-%   arXiv link:   from the eprint field (arxiv.org/abs/<eprint>)
-%   Journal link: from the doi field (doi.org/<doi>), if there is one
-%   A paper counts as published when it has a journal field.
+%   Status comes from the bib entry:
+%     no journal                      -> no status line (arXiv preprint)
+%     pubstate = {submitted}          -> "Submitted"  (journal hidden; see \cvshowsubmittedjournal)
+%     pubstate = {forthcoming}+journal -> "To appear in Journal"
+%     journal (+ doi)                 -> "Journal" (linked to doi.org)
+%   Papers appear in .bib file order (keep it newest first).
 %   Coauthors: every author except me (\cvmegiven, \cvmefamily below).
+%   The `abstract` field (website blurb) is not printed.
 % ---------------------------------------------------------------
 \usepackage[backend=biber, sorting=none, maxnames=999, minnames=999]{biblatex}
 
 \newcommand{\cvmegiven}{Yuval}
 \newcommand{\cvmefamily}{Amit}
+% Under-review papers: \cvshowsubmittedjournaltrue prints "Submitted to Journal"
+\newif\ifcvshowsubmittedjournal
+\cvshowsubmittedjournalfalse
 
-% Each paper is one cvlist item; papers appear in .bib file order
+% Each paper is one cvlist item
 \defbibenvironment{cvpapers}{\begin{cvlist}}{\end{cvlist}}{\item}
 
 % Names: count / print every author except me, comma separated
@@ -134,19 +148,24 @@
     \stepcounter{cvcoauthors}%
     \mbox{\namepartgiven\space\namepartfamily}}}
 
+% Journal name, linked to the doi if there is one
+\newbibmacro{cvjournal}{%
+  \iffieldundef{doi}{\textit{\printfield{journaltitle}}}%
+    {\href{https://doi.org/\thefield{doi}}{\textit{\printfield{journaltitle}}}}}
+
+\newbibmacro{cvstatus}{%
+  \iffieldequalstr{pubstate}{submitted}{%
+    Submitted\ifcvshowsubmittedjournal\iffieldundef{journaltitle}{}{ to \usebibmacro{cvjournal}}\fi}{%
+  \iffieldundef{journaltitle}{}{%
+    \iffieldequalstr{pubstate}{forthcoming}{To appear in }{}%
+    \usebibmacro{cvjournal}}}}
+
 \newbibmacro{cvpaper}{%
-  % Line 1: title and links
-  {\rightskip=0pt plus 4em\relax\parshape=0 \hangindent=1em\hangafter=1\relax
-   \textit{\thefield{title}}%
-   \iffieldundef{eprint}{}{%
-     \space[\href{https://arxiv.org/abs/\thefield{eprint}}{arXiv}%
-     \iffieldundef{journaltitle}{, \thefield{year}}{}]}%
-   \iffieldundef{journaltitle}{}{%
-     \space[\iffieldundef{doi}
-       {\thefield{journaltitle}}
-       {\href{https://doi.org/\thefield{doi}}{\thefield{journaltitle}}}%
-     , \thefield{year}]}%
-   \par}%
+  % Line 1: title, and links + year on the right
+  \cvline{\textit{\printfield{title}}}{%
+    \iffieldundef{eprint}{}{\href{https://arxiv.org/abs/\thefield{eprint}}{arXiv}%
+      \textcolor{cvgray}{\ \textperiodcentered\ }}%
+    \printfield{year}}%
   % Line 2: coauthors (skipped for a single-author paper)
   \setcounter{cvcoauthors}{0}%
   \printnames[cvcount]{author}%
@@ -154,6 +173,13 @@
     \setcounter{cvcoauthors}{0}%
     \cvdesc{\small\color{cvgray}\rightskip=0pt plus 1fil\relax
       With \printnames[cvcoauthors]{author}\par}}{}%
+  % Line 3: status (skipped for a plain preprint)
+  \ifboolexpr{test {\iffieldundef{journaltitle}} and not test {\iffieldequalstr{pubstate}{submitted}}}{}{%
+    \cvdesc{\small\color{cvgray}\usebibmacro{cvstatus}\par}}%
+  \vspace{2pt}%
 }
+\DeclareFieldFormat{title}{#1}
+\DeclareFieldFormat{journaltitle}{#1}
 \DeclareBibliographyDriver{misc}{\usebibmacro{cvpaper}}
 \DeclareBibliographyDriver{article}{\usebibmacro{cvpaper}}
+\DeclareBibliographyDriver{inproceedings}{\usebibmacro{cvpaper}}

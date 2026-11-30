@@ -1,6 +1,12 @@
 % Papers shown on the Research page, newest year first.
 % The `abstract` field is the short blurb shown in italics; $...$ math works in it.
-% For a published paper, add `journal = {...}` and `doi = {...}`.
+% Status (read by both the website and the CV):
+%   Preprint:           no journal, no pubstate
+%   Under review:       pubstate = {submitted},   journal = {...}  -> "Submitted"
+%                       (the journal is kept for your records; it is only printed
+%                        if you turn that on, see _papers.lua / cv-template.tex)
+%   Accepted:           pubstate = {forthcoming}, journal = {...}  -> "To appear in Journal"
+%   Published:          journal = {...}, doi = {...}               -> "Journal" (linked)
 
 @misc{amit2026dominance,
   title    = {Product and Quotient Set Dominance in Finite Groups},
@@ -8,6 +14,8 @@
   year     = {2026},
   eprint   = {2610.12912},
   archivePrefix = {arXiv},
+  journal  = {Journal of Number Theory},
+  pubstate = {submitted},
   abstract = {We proved a criterion for when a random subset of a group is more likely to have a larger product-set or quotient-set. This resolved a conjecture by Miller and Vissuet.}
 }
 
@@ -17,14 +25,18 @@
   year     = {2026},
   eprint   = {2508.21691},
   archivePrefix = {arXiv},
+  journal  = {Research in Number Theory},
+  pubstate = {submitted},
   abstract = {We proved that the lower-order terms of a density heuristic for the low-lying zeros of families of cuspidal newforms have differing behavior depending on the arithmetic of the family, unlike the higher order terms which follow the "universal" Katz-Sarnak behavior.}
 }
 
 @misc{amit2026randomfibonaccitilings,
       title={Random Fibonacci Tilings}, 
-      author={Yuval Amit and Azmera Gebre and Christopher Housholder and Joshua Khan and Steven Miller and Emily Upton and Connor Yau},
+      author={Yuval Amit and Azmera Gebre and Christopher Housholder and Joshua Khan and Steven J. Miller and Emily Upton and Connor Yau},
       year={2026},
       eprint={2611.08317},
       archivePrefix={arXiv},
+      journal  = {Proceedings of the International Conference on Fibonacci Numbers and Their Applications},
+      pubstate = {forthcoming},
       abstract = {We studied a generalization of the Fibonacci spiral, and showed that the expected number of steps needed to cover a point is related to the coordinate's Zeckendorf decomposition.}
 }
