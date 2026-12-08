@@ -71,4 +71,5 @@ a:hover {
 .source-note { color: var(--gray-light); margin-top: 1.5rem; }
 
 /* --- misc --- */
-.remark { color: var(--gray-light); }.last-updated { font-size: .85em; color: var(--gray-light); }
+.remark { color: var(--gray-light); }
+.last-updated { margin-left: .35em; font-size: .85em; color: var(--gray-light); }
