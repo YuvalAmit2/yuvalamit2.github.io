@@ -78,3 +78,22 @@ The source code for these notes can be found in
 One of my favorite activities is liveTeXing, and improving my template and setup.
 I most often use VSCode + LaTeX Workshop. I'm currently writing a tutorial on how
 to use it, so for now reach out if you have questions.
+
+```{=html}
+<script>
+// After each course's PDF/HTML links: "(Last updated: <date of the last push to its folder>)".
+document.querySelectorAll(".course-links").forEach(async el => {
+  const m = el.querySelector("a")?.getAttribute("href")?.match(/^\/yuvals-notes\/([^/]+)\//);
+  if (!m) return;
+  try {
+    const r = await fetch(`https://api.github.com/repos/YuvalAmit2/yuvals-notes/commits?path=${m[1]}&per_page=1`);
+    const d = (await r.json())[0]?.commit?.committer?.date;
+    if (!d) return;
+    const s = document.createElement("span");
+    s.className = "last-updated";
+    s.textContent = ` (Last updated: ${new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })})`;
+    el.after(s);
+  } catch {}
+});
+</script>
+```

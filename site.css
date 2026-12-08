@@ -1,3 +1,9 @@
+/* XCharter, the yalatex template's font */
+@font-face { font-family: XCharter; src: url("/files/fonts/XCharter-Roman.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: XCharter; src: url("/files/fonts/XCharter-Italic.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: XCharter; src: url("/files/fonts/XCharter-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: XCharter; src: url("/files/fonts/XCharter-BoldItalic.otf") format("opentype"); font-weight: 700; font-style: italic; font-display: swap; }
+
 /* Personal styling on top of the Quarto theme.
    (style.css is the old stylesheet, kept only for the yuvals-notes page.) */
 
@@ -65,4 +71,4 @@ a:hover {
 .source-note { color: var(--gray-light); margin-top: 1.5rem; }
 
 /* --- misc --- */
-.remark { color: var(--gray-light); }
+.remark { color: var(--gray-light); }.last-updated { font-size: .85em; color: var(--gray-light); }
