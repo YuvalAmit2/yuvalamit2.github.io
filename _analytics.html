@@ -1,0 +1,14 @@
+<!-- GoatCounter: page views, plus a "click" count for every PDF link.
+     Keep in step with notes/.github/analytics.html. -->
+<script data-goatcounter="https://yuvalamit.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+<script>
+  // one listener on the document, so new links need no tagging
+  for (const type of ["click", "auxclick"]) {
+    document.addEventListener(type, (e) => {
+      const a = e.target.closest?.("a[href]");
+      if (!a || e.button > 1 || !a.pathname.endsWith(".pdf")) return;
+      window.goatcounter?.count?.({ path: a.pathname, title: "PDF", event: true });
+    }, true);
+  }
+</script>
