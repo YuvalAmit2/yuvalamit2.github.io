@@ -83,7 +83,7 @@ to use it, so for now reach out if you have questions.
 <script>
 // After each course's PDF/HTML links: "(Last updated: <date of the last push to its folder>)".
 document.querySelectorAll(".course-links").forEach(async el => {
-  const m = el.querySelector("a")?.getAttribute("href")?.match(/^\/yuvals-notes\/([^/]+)\//);
+  const m = el.querySelector("a")?.getAttribute("href")?.match(/yuvals-notes\/([^/]+)\//);
   if (!m) return;
   try {
     const r = await fetch(`https://api.github.com/repos/YuvalAmit2/yuvals-notes/commits?path=${m[1]}&per_page=1`);
