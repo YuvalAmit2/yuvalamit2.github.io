@@ -35,7 +35,7 @@ format:
     theme: cosmo
     css: site.css
     include-in-header: _analytics.html
-    mainfont: 'XCharter, Charter, "Bitstream Charter", "TeX Gyre Pagella", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif'
+    mainfont: '"TeX Gyre Pagella", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif'
     link-external-newwindow: true
     link-external-icon: false
     anchor-sections: false
