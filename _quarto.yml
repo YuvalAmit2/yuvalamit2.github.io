@@ -9,6 +9,7 @@ project:
 
 website:
   title: "Yuval Amit"
+  favicon: images/favicon.png
   site-url: https://yuvalamit2.github.io
   description: "Yuval Amit is a fourth year undergraduate mathematician at the University of Maryland"
   search: true

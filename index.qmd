@@ -15,6 +15,15 @@ include-in-header:
         "sameAs": ["https://github.com/YuvalAmit2"]
       }
       </script>
+      <!-- the site's name in Google results (instead of "GitHub") -->
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Yuval Amit",
+        "url": "https://yuvalamit2.github.io/"
+      }
+      </script>
 ---
 
 <!-- ## Info -->
