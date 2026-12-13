@@ -36,7 +36,7 @@ The HTML converter is still in development and may have bugs.
 :::
 
 ::: {.course}
-**STAT410: Intro to Probability Theory** [[PDF](/yuvals-notes/stat410-notes/STAT410-Notes.pdf){target="_blank"}[HTML](/yuvals-notes/stat410-notes/html/){target="_blank"}]{.course-links}\
+**STAT410: Intro to Probability Theory** [[PDF](/yuvals-notes/stat410-notes/stat410-notes.pdf){target="_blank"}[HTML](/yuvals-notes/stat410-notes/html/){target="_blank"}]{.course-links}\
 [Lectures by Mestiyage D. Gunatilleka, based on *Intro to Probability* by Anderson]{.course-info}
 
 **Topics:** Basic facts about σ-algebras and probability measures; conditional probability; random variables; expectation; central limit theorem; law of large numbers.

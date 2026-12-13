@@ -3,7 +3,8 @@
 \usepackage{amsmath,amssymb}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[shortlabels]{enumitem}
-\usepackage{ya-fonts-xcharter} % Custom font
+\usepackage{ya-fonts-palatino}
+% \usepackage{ya-fonts-xcharter} % Custom font
 
 % Colors
 \definecolor{cvgray}{RGB}{76,78,81}
@@ -15,12 +16,17 @@
    paperwidth=8.5in,
    top=10mm,
    bottom=20mm,
-   left=20mm,
-   right=20mm]{geometry}
+   left=1in,
+   right=1in]{geometry}
 
 \usepackage[]{parskip} % Paragraph spacing
 
-
+\hyphenpenalty=10000
+\emergencystretch=0.5em
+% No single lines stranded at the top or bottom of a page.
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 
 % Links (load last)
 \usepackage{hyperref}
@@ -36,7 +42,7 @@
 % Title block
 % ---------------------------------------------------------------
 \usepackage{titling}
-\pretitle{\Huge}
+\pretitle{\huge}
 \posttitle{\par\vspace{0pt}}
 \preauthor{\normalsize}
 \postauthor{\par\vspace{4pt}}
@@ -51,7 +57,7 @@
 \titlespacing*{\section}{0pt}{2.25ex plus 0.5ex minus 0.2ex}{2.3ex plus 0.2ex}
 \titlespacing*{\subsection}{0pt}{2ex plus 0.5ex minus 0.2ex}{1.5ex plus 0.2ex}
 
-% --------------------------A-------------------------------------
+% ---------------------------------------------------------------
 % Lists
 % ---------------------------------------------------------------
 \newlist{cvlist}{itemize}{1}
@@ -74,9 +80,11 @@
 \newcommand{\cvline}[2]{%
   {\rightskip=0pt plus 4em\relax\parshape=0 \hangindent=1em\hangafter=1\relax
    #1\unskip\nobreak\hspace{0.5em}\nobreak
-   \leaders\hbox to 0.45em{\hss.\hss}\hskip 2em plus 1fill\relax
+   \leaders\hbox to 0.45em{\hss.\hss}\hskip 0em plus 1fill\relax
    \nobreak\hspace{0.5em}\mbox{#2}\par}%
 }
+
+% Change the 0em up there for insisting on dots^
 
 % Indented description paragraph below an entry (skipped if empty)
 \newcommand{\cvdesc}[1]{%
